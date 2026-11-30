@@ -1,0 +1,26 @@
+bundle_id = "ink2m_base"
+abi_version = "cacheon-op-abi-v0"
+
+[competition]
+target = "engine"
+mode = "slot"
+arena = "inkling2mini-h200-node-v1"
+
+[[ops]]
+slot = "model.layers.*.attn"
+source = "core/nodes.py"
+entry = "forward_attn"
+prepare = "prepare_attn"
+architectures = ["sm90"]
+
+[[ops]]
+slot = "model.layers.*.mlp"
+source = "core/nodes.py"
+entry = "forward_moe"
+prepare = "prepare_moe"
+architectures = ["sm90"]
+
+[[ops]]
+slot = "sglang.srt.managers.scheduler.Scheduler._should_defer_prefill"
+source = "core/engine.py"
+entry = "should_defer_prefill"
